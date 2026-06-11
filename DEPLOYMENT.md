@@ -12,7 +12,7 @@
 - Linux（Ubuntu 20.04+ / Debian 11+ / CentOS 7+）
 - 内存 ≥ 1GB（构建期建议 ≥ 2GB，不足见 [常见问题 Q1](#q1构建时被-killedoom)）
 - 能访问外网（用于 `git clone` 与 `pnpm install`）
-- 开放端口：`3000`（直连）或 `80/443`（配 Nginx）
+- 开放端口：`3001`（直连）或 `80/443`（配 Nginx）
 
 ---
 
@@ -68,7 +68,7 @@ pnpm build
 
 ## 4. 服务器：用 PM2 启动（推荐）
 
-仓库已内置 `ecosystem.config.js`，默认监听 `0.0.0.0:3000`。
+仓库已内置 `ecosystem.config.js`，默认监听 `0.0.0.0:3001`。
 
 ```bash
 npm install -g pm2
@@ -88,28 +88,28 @@ pm2 stop omnisight       # 停止
 pm2 delete omnisight     # 移除
 ```
 
-> 仅快速验证也可前台运行：`pnpm start`（默认 `0.0.0.0:3000`）。
+> 仅快速验证也可前台运行：`pnpm start`（默认 `0.0.0.0:3001`）。
 
 ---
 
 ## 5. 放行端口并访问
 
 ```bash
-sudo ufw allow 3000          # Ubuntu/Debian 防火墙
-# CentOS: sudo firewall-cmd --add-port=3000/tcp --permanent && sudo firewall-cmd --reload
+sudo ufw allow 3001          # Ubuntu/Debian 防火墙
+# CentOS: sudo firewall-cmd --add-port=3001/tcp --permanent && sudo firewall-cmd --reload
 ```
 
-云服务器还需在控制台「**安全组**」放行 `3000`，然后浏览器打开：
+云服务器还需在控制台「**安全组**」放行 `3001`，然后浏览器打开：
 
 ```
-http://服务器公网IP:3000
+http://服务器公网IP:3001
 ```
 
 ---
 
 ## 6.（可选）Nginx 反向代理 + 域名 / HTTPS
 
-用 80 端口 / 域名访问，去掉 URL 里的 `:3000`。仓库内置示例 `deploy/nginx.conf.example`。
+用 80 端口 / 域名访问，去掉 URL 里的 `:3001`。仓库内置示例 `deploy/nginx.conf.example`。
 
 ```bash
 sudo apt update && sudo apt install -y nginx          # Ubuntu/Debian
@@ -171,7 +171,7 @@ sudo mkswap /swapfile && sudo swapon /swapfile
 
 ### Q2：浏览器打不开
 - 确认进程在跑：`pm2 list`；
-- 确认端口监听：`ss -ltnp | grep 3000`；
+- 确认端口监听：`ss -ltnp | grep 3001`；
 - 防火墙 + 云安全组是否都已放行端口。
 
 ### Q3：信息流头像不显示

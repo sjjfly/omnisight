@@ -6,7 +6,7 @@ module.exports = {
       name: "omnisight",
       // 传统方式：用 next start 启动（先执行 pnpm build）
       script: "node_modules/next/dist/bin/next",
-      args: "start -p 3000 -H 0.0.0.0",
+      args: "start -p 3001 -H 0.0.0.0",
       cwd: __dirname,
       instances: 1,
       exec_mode: "fork",
@@ -14,7 +14,7 @@ module.exports = {
       max_memory_restart: "512M",
       env: {
         NODE_ENV: "production",
-        PORT: 3000,
+        PORT: 3001,
         HOSTNAME: "0.0.0.0",
         // COLLECTOR_API_URL: "https://your-collector.internal/api",
         // OPENAI_API_KEY: "sk-xxxx",
